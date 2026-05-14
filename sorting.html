@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Sorting</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<header>
+  <h1>Sorting</h1>
+</header>
+<body>
+
+<div class="container">
+
+  <div class="box">
+
+    <h1>Bubble Sort</h1>
+
+    <h2>Pengertian Bubble Sort</h2>
+    <p>Bubble Sort adalah algoritma pengurutan sederhana yang membandingkan dua elemen bersebelahan dan menukarnya jika urutannya salah. Proses diulang sampai seluruh elemen terurut. </p>
+    <h2>Algoritma</h2>
+    <p>
+      <ol type="1">
+        <li>Bandingkan elemen yang bersebelahan</li>
+        <li>jika elemen kiri > elemen kanan, tukar posisinya </li>
+        <li>ulangi langkah 1-2 untuk seluruh array</li>
+        <li>setelah satu pass, elemen terbesar berada di posisi terakhir</li>
+        <li>ulangi untuk sisa elemen hingga tidak ada pertukaran</li>
+      </ol>
+    </p>
+    <h2>Ilustrasi</h2>
+    <p> 
+      <img src="bubble.png">
+    </p>
+
+    <h2>Code</h2>
+    <div class="code-box">
+      <pre><code>
+def bubbleSort(listData):
+  print('Data yang akan diurutkan : ', listData)
+  count=0
+  for outIter in range(len(listData)-1,-1,-1):
+    print('outIter=',outIter)
+    count=count+1
+    print ('Iterasi ke-', count,':')
+    for i in range(outIter):
+      if listData[i]>listData[i+1]:
+        temp=listData[i]
+        listData[i]=listData[i+1]
+        listData[i+1]=temp
+        #listData[i],listData[i+1]=listData[i+1],listData[i]
+      print(outIter,'=',listData)
+  print('Data urut-',listData)
+      </code></pre>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="box">
+
+    <h1>Selection Sort</h1>
+    <h2>Pengertian Selection Sort</h2>
+    <p>Selection Sort adalah algoritma pengurutan sederhana yang bekerja dengan cara memilih elemen terkecil dari bagian yang belum terurut, lalu menukarnya dengan elemen pertama pada bagian tersebut. Proses diulang sampai seluruh elemen terurut.</p>
+    <p>Prinsip utamanya, setiap iterasi akan dipilih elemen terkecil dan ditempatkan pada posisi yang benar</p>
+    <h2>Algoritma</h2>
+    <p>
+      <ol type="1">
+        <li>Anggap indeks i sebagai awal bagian yang belum terurut</li>
+        <li>Cari elemen terkecil pada indeks i...n-1 </li>
+        <li>Tukar elemen terkecil tersebut dengan elemen di indeks i</li>
+        <li>Pindahkan i ke posisi berikutnya dan ulangi sampai data terurut</li>
+      </ol>
+    </p>
+    <h2>Ilustrasi</h2>
+    <p> 
+      <img src="selection.png">
+    </p>
+    <h2>Code</h2>
+    <div class="code-box">
+      <pre><code>
+def selectionSort(listData):
+  print('Algoritma Selection Sort konvensional')
+  print('Data Awal=',listData)
+  for outIter in range(len(listData)-1):
+    minIndex=outIter
+    for i in range(outIter+1,len(listData)):
+      if listData[i] < listData[minIndex]:
+        minIndex=i
+      temp=listData[outIter]
+      listData[outIter]=listData[minIndex]
+      listData[minIndex]=temp
+      print('Iterasi ke-',outIter+1,':',listData)
+  print('Data Urut=',listData)
+      </code></pre>
+    </div>
+  </div>
+</div>
+<div class="container">
+
+  <div class="box">
+
+    <h1>Insertion Sort</h1>
+    <h2>Pengertian Insertion Sort</h2>
+    <p>Insertion Sort adalah algoritma pengurutan sederhana yang membangun array terurut satu elemen pada satu waktu dengan cara menyisipkan elemen saat ini ke posisi yang tepat di bagian kiri(subarray terurut).</p>
+    <p>Prinsip utamanya, anggap kiri array sudah terurut lalu sisipkan elemen saat ini ke posisi yang sesuai</p>
+    <h2>Algoritma</h2>
+    <p>
+      <ol type="1">
+        <li>Elemen pertama dianggap sudah terurut</li>
+        <li>Ambil elemen berikutnya (key) </li>
+        <li>Bandingkan key degan elemen-elemen di sebelah kirinya</li>
+        <li>Geser elemen yang lebih besar ke kanan</li>
+        <li>Sisipkan key pada posisi yang tepat</li>
+        <li>Ulangi sampai semua elemen terurut</li>
+      </ol>
+    </p>
+    <h2>Ilustrasi</h2>
+    <p> 
+      <img src="insertion.png">
+    </p>
+    <h2>Code</h2>
+    <div class="code-box">
+      <pre><code>
+def insertionSort(listData):
+  for outIter in range(1,len(listData)):
+    print(listData)
+    key=listData[outIter]
+    ind=outIter
+    while (ind>0 and listData[ind-1]>key):
+      listData[ind]=listData[ind-1]
+      ind=ind-1
+      print('inner=',listData)
+    listData[ind]=key
+  print('sortedData=',listData)
+      </code></pre>
+    </div>
+    <a href="index.html" class="btn">Kembali</a>
+
+  </div>
+
+</div>
+
+</body>
+</html>

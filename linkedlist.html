@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Linked List</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<header>
+  <h1>Linked List</h1>
+</header>
+<body>
+
+<div class="container">
+
+  <div class="box">
+
+    <h1>Pemrograman Berorientasi Obyek</h1>
+    <p>Object adalah suatu variabel dengan tipe data class yang tidak hanya berisi nilai atau state atau property, tetapi object juga memiliki method atau fungsi-fungsi yang melekat pada object tersebut dan dapat juga merubah nilai object tersebut.</p>
+    <h2>String dan List</h2>
+    <p>Suatu variabel yang berbentuk lists ataupun string, memiliki dua buah elemen yang terkandung di dalam variabel tersebut, yaitu nilai atau yang disebut dengan state/property, serta method atau fungsi, yang dapat digunakan untuk mengolah nilai pada variabel tersebut</p>
+    <h3>Code</h3>
+    <div class="code-box">
+      <pre><code>
+# String
+dataStr='Struktur Data'
+print(dataStr)
+dataStr=dataStr.upper()
+print(dataStr)
+      </code></pre>
+    <p>Pada contoh code tersebut, terdapat variabel dataStr yang berjenis string, dimana property dari dataStr adalah 'Struktur Data'. Contoh method yang digunakan adalah method upper(), yang berfungsi untuk merubah semua karakter dataStr pada menjadi huruf kapital. Beberapa contoh method lain yang dapat digunakan adalah c𝑎𝑝𝑖𝑡𝑎𝑙𝑖𝑧𝑒() 𝑙𝑜𝑤𝑒𝑟() 𝑓𝑖𝑛𝑑()</p>
+    <pre><code>
+# Lists
+dataLs=[4,10,21]
+print(dataLs)
+data.append(45)
+      </code></pre>
+      <p>Pada contoh code diatas, terdapat variabel dataLs yang berbentuk lists. Variabel ini memiliki tiga buah nilai, yaitu 4, 10, dan 21. Contoh method yang digunakan adalah a𝑝𝑝𝑒𝑛𝑑(), yaitu menambah data pada variabel berbentuk lists. Contoh method method lain yang dimiliki tipe data lists yang bisa dimanfaatkan, misalkan 𝑝𝑜𝑝() 𝑖𝑛𝑠𝑒𝑟𝑡() 𝑐𝑙𝑒𝑎𝑟() 𝑟𝑒𝑣𝑒𝑟𝑠𝑒()</p>
+    </div>
+  <h2>Istilah dalam Pemrograman Berorientasi Obyek</h2>
+  <ol> 
+    <li>Class</li>
+    <p>Class adalah cetak biru (blueprint) untuk membuat objek.Di dalam class terdapat atribut dan method.</p>
+    <li>Object</li>
+    <p>Object adalah hasil nyata dari class.</p>
+    <li>Attribute</li>
+    <p>Attribute adalah data atau sifat yang dimiliki objek.</p>
+    <li>Method</li>
+    <p>Method adalah fungsi yang berada di dalam class. Contoh method yang akan dibuat adalah method yang berfungsi untuk menampilkan property atau state yang terdapat didalam suatu obyek.</p>
+    <p>Syntax pembuatan method adalah :</p>
+   <div class="code-box">
+      <pre><code>
+        def namaMethod():
+      </code></pre>
+    </div>
+    <p>Berikut adalah contoh pembuatan method display() yang berfungsi untuk menampilkan property yang terdapat pada class Bilangan Kompleks.
+    </p>
+    <div class="code-box">
+      <pre><code>
+       class BilanganKompleks:
+        def __init__(self,a,b): # constructor
+          self.real=a
+          self.im=b
+        def display(self): # method untuk menampilkan state
+          print (self.real,'+',self.im,'
+      </code></pre>
+    </div>
+    <li>Constructor</li>
+    <p>Constructor adalah method khusus yang otomatis dijalankan saat object dibuat.</p>
+    <p> untuk pembuatan constructor ini adalah </p>
+    <div class="code-box">
+      <pre><code>
+        def __init__()
+      </code></pre>
+    </div>
+    <p>Berikut adalah contoh pembuatan tipe data ini dimulai dari mendefinisikan class dan membuat constructor dari class tersebut. Class yang akan dibuat adalah class bilangan kompleks, dimana setiap bilangan kompleks memiliki dua buah nilai, yaitu bagian real, dan bagian imajiner.</p>
+    <div class="code-box">
+      <pre><code>
+        class BilanganKompleks:
+          def __init__(self,a,b):
+            self.real=a
+            self.im=b
+      </code></pre>
+    </div>
+    <li>Self</li>
+    <p>merupakan suatu argumen atau parameter spesial agar nilai balik dari method dikembalikan ke objek itu sendiri. Argumen ini tidak perlu dipanggil (walaupun sudah didefinisikan)pada saat pemanggilan method</p>
+    <li>instance</li>
+    <p>suatu objek yang telah dibuat</p>
+    <li>override</li>
+    <p>mendefinisikan kembali fungsi-fungsi umum yang sudah ada, agar sesuai dengan kebutuhan programmer</p>
+  </ol>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="box">
+
+    <h1>Linked List</h1>
+    <h2>Pengertian Linked List</h2>
+    <p>Linked List adalah struktur data dinamis yang terdiri dari kumpulan node yang saling terhubung. Setiap node menyimpan: Data dan Pointer/link ke node berikutnya (next). Berbeda dengan array/list biasa, ukuran Linked List dapat berubah saat program berjalan.
+    </p>
+    <h2>Komponen Utama Linked List</h2>
+    <ol>
+      <li>Node</li>
+        <p>Node adalah elemen dasar pada Linked List yang berisi: data → nilai yang disimpan, next → alamat node berikutnya</p>
+        <p> 
+          <img src="node.png">
+        </p>
+        <h3>Method penting pada node</h3>
+        <ul>
+          <li>getData() → mengambil data</li>
+          <li>getNext() → mengambil node berikutnya</li>
+          <li>setData() → mengubah data</li>
+          <li>setNext() → menghubungkan node ke node lain</li>
+        </ul>
+        <div class="code-box">
+      <pre><code>
+class Node:
+  def __init__(self, init_data):
+    self.data = init_data
+    self.next = None
+  def getData(self):
+    return self.data
+  def getNext(self):
+    return self.next
+  def setData(self, newdata):
+    self.data = newdata
+  def setNext(self, new_next):
+    self.next = new_next
+      </code></pre>
+    </div>
+      <li>Head</li>
+        <p>head adalah pointer yang menunjuk node pertama pada Linked List. Jika head = None, berarti Linked List kosong.</p>
+        <p>Code</p>
+        <div class="code-box">
+        <pre><code>
+        class LinkedList:
+          def __init__(self):
+            self.head = None
+      </code></pre>
+    </div>
+    </ol>
+    <h2>Operasi Penting pada Linked List</h2>
+    <ol>
+      <li>isEmpty()</li>
+        <p>Digunakan untuk mengecek apakah Linked List kosong.</p>
+        <p>code</p>
+        <div class="code-box">
+        <pre><code>
+         def isEmpty(self):
+          return self.head == None
+      </code></pre>
+    </div>
+       <li>add(item)</li>
+       <p>Menambahkan node baru di awal Linked List.Langkah penting: Node baru menunjuk ke head lama Head dipindah ke node baru</p>
+       <img src="add(item).png">
+       <p>code</p>
+        <div class="code-box">
+        <pre><code>
+        def add(self, item):
+          temp.setNext(self.head)
+          self.head = temp
+      </code></pre>
+    </div>
+      <li>Traversal</li>
+       <p>Traversal adalah proses menelusuri seluruh node dari awal sampai akhir menggunakan pointer bantuan current.</p>
+       <img src="traversal.png">
+       <ul>Traversal digunakan untuk:
+        <li>Menghitung jumlah node</li>
+        <li>Mencari data</li>
+        <li>Menampilkan data</li>
+        <li>Menyisipkan node</li>
+        <li>Menghapus node</li>
+      </ul>
+      <li>size()</li>
+      <p>Menghitung jumlah node pada Linked List.</p>
+       <p>code</p>
+        <div class="code-box">
+        <pre><code>
+        def size(self):
+          current = self.head
+          count = 0
+          while current != None:
+            count += 1
+            current = current.getNext()
+          return count
+      </code></pre>
+    </div>
+      <li>search(item)</li>
+      <p>Mencari data tertentu pada Linked List. Jika data ditemukan → True Jika tidak ditemukan → False</p>
+      <img src="search.png">
+       <p>code</p>
+        <div class="code-box">
+        <pre><code>
+        def search(self,item):
+          curent = self.head
+          found = False
+          while curent != None and not found:
+            if curent.getData() == item:
+              found = True
+            else:
+              curent = curent.getNext()
+          return found
+      </code></pre>
+    </div>
+      <li>display()</li>
+      <p>Menampilkan seluruh isi Linked List.</p>
+       <p>code</p>
+        <div class="code-box">
+        <pre><code>
+        def display(self):
+          current = self.head
+          while current != None:
+            print(current.getData())
+            current = current.getNext()
+      </code></pre>
+    </div>
+      <li>remove(item)</li>
+       <p>Menghapus node tertentu dari Linked List.</p>
+       <p>Membutuhkan: current → node saat ini, previous → node sebelumnya</p>
+       <ul>Proses:
+        <li>Cari node yang akan dihapus</li>
+        <li>Hubungkan node sebelum dan sesudah node tersebut</li>
+      </ul>
+      <img src="remove.png">
+      <p>code:</p>
+        <div class="code-box">
+        <pre><code>
+        def remove(self, item):
+          curent = self.head
+          previous = None
+          found = False
+          while not found:
+            if curent.getData() == item:
+              found = True
+            else:
+              previous = curent
+              curent = curent.getNext()
+          if previous == None:
+            self.head = curent.getNext()
+          else:
+            previous.setNext(curent.getNext())
+      </code></pre>
+    </div>
+    </ol>
+    <h2>Ordered List</h2>
+    <p>Ordered Linked List adalah Linked List yang datanya selalu tersusun terurut. Pencarian lebih cepat karena traversal dapat dihentikan lebih awal ketika data sudah melewati nilai yang dicari.</p>
+    <p>Code: </p>
+        <div class="code-box">
+        <pre><code>
+class OrderedLinkedList:
+    def __init__(self):
+        self.head = None
+    def isEmpty(self):
+        return self.head==None
+    def size(self):
+        curent = self.head
+        count = 0
+        while curent != None:
+            count = count + 1
+            curent = curent.getNext()
+        return count
+    def display(self):
+        curent = self.head
+        while curent != None:
+            print(curent.getData())
+            curent = curent.getNext()
+    def remove(self, item):
+        curent = self.head
+        previous = None
+        found = False
+        while not found:
+            if curent.getData() == item:
+                found = True
+            else:
+                previous = curent
+                curent = curent.getNext()
+        if previous == None:
+            self.head = curent.getNext()
+        else:
+            previous.setNext(curent.getNext())       
+    def search(self,item):
+        curent = self.head
+        found = False
+        stop=False
+        while curent != None and not found and not stop:
+            if curent.getData() == item:
+                found = True
+            else:
+                if curent.getData() > item:
+                    stop = True
+                else:
+                    curent = curent.getNext()
+        return found
+    def add(self, item):
+        curent=self.head
+        previous = None
+        stop = False
+        while curent != None and not stop:
+            if curent.getData() > item:
+                stop = True
+            else:
+                previous = curent
+                curent = curent.getNext()
+        temp = Node(item)
+        if previous == None:
+            temp.setNext(self.head)
+            self.head = temp
+        else: # ditautkan antara previous dengan curent
+            temp.setNext(curent)
+            previous.setNext(temp)
+      </code></pre>
+    </div>
+    <a href="index.html" class="btn">Kembali</a>
+
+  </div>
+
+</div>
+
+</body>
+</html>

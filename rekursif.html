@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Rekursif</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<header>
+  <h1>Rekursif</h1>
+</header>
+<body>
+
+<div class="container">
+
+  <div class="box">
+
+    <h1>Rekursif</h1>
+
+    <h2>Pengertian Rekursif</h2>
+    <p>Rekursif adalah teknik dalam pemrograman di mana sebuah fungsi memanggil dirinya sendiri untuk menyelesaikan suatu masalah. Biasanya rekursif digunakan untuk masalah yang dapat dipecah menjadi bagian-bagian kecil dengan pola yang sama. </p>
+    <h2>Konsep Dasar</h2>
+    <p>
+      <ol type="1">
+        <li>Base Case (kondisi berhenti): Kondisi agar fungsi berhenti memanggil dirinya sendiri</li>
+        <li>Recursive Case (proses rekursif): Bagian fungsi yang memanggil dirinya sendiri. </li>
+      </ol>
+    </p>
+    <h2>Implementasi</h2>
+    <p> Misalkan hitung 5!, maka dapat dihitung dengan cara sebagai berikut,
+    </p>
+    <p>Saat faktorial(5) dipanggil:
+    <ol>
+      <li>faktorial(5)</li>
+      <li>= 5 * faktorial(4)</li>
+      <li>= 5 * 4 * faktorial(3)</li>
+      <li>= 5 * 4 * 3 * faktorial(2)</li>
+      <li>= 5 * 4 * 3 * 2 * faktorial(1)</li>
+      <li>= 5 * 4 * 3 * 2 * 1</li>
+      <li>= 120</li>
+    </ol>
+
+    <h2>Code</h2>
+    <div class="code-box">
+      <pre><code>
+def factorialIteratif(bilangan):
+  if bilangan <=1:
+    return(1)
+  else:
+    temp=bilangan
+    hasil=1
+    while temp>1:
+      hasil=hasil*temp
+      temp=temp-1
+    return(hasil)
+      </code></pre>
+    </div>
+    <a href="index.html" class="btn">Kembali</a>
+
+  </div>
+
+</div>
+
+</body>
+</html>

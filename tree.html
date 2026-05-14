@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Tree</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<header>
+  <h1>Tree</h1>
+</header>
+<body>
+
+<div class="container">
+
+  <div class="box">
+
+    <h1>Tree dan Binary Tree</h1>
+    <h2>Tree</h2>
+    <p></p>
+    <h3>Pengertian Tree</h3>
+    <p>Tree adalah struktur data non-linear yang terdiri dari:</p>
+    <ul>
+      <li>Root (akar)</li>
+      <li>Branches (cabang)</li>
+      <li>Leaves (daun)</li>
+    </ul>
+    <p></p>
+    <p>Tree digunakan untuk merepresentasikan hubungan hierarki, seperti: Struktur folder komputer, Struktur organisasi, Struktur keluarga</p>
+    <p>Pada Tree, pencarian dilakukan dari root menuju leaf melalui edge/cabang.</p>
+    <img src="bentuktree.png">
+    <h3>Istilah Penting pada Tree</h3>
+    <ol>
+      <li>Node</li>
+      <p>Bagian pada tree yang menyimpan data atau informasi.</p>
+      <li>Edge</li>
+      <p>Penghubung antar node.</p>
+      <li>Root</li>
+      <p>Node paling atas pada tree dan tidak memiliki parent.</p>
+      <li>Path</li>
+      <p>Jalur dari root menuju node tertentu.</p>
+      <li>Parent</li>
+      <p>Node yang memiliki child.</p>
+      <li>Children</li>
+      <p>Node turunan dari suatu parent.</p>
+      <li>Siblings</li>
+      <p>Node-node yang memiliki parent yang sama.</p>
+      <li>Leaf Node</li>
+      <p>Node yang tidak memiliki child.</p>
+      <li>Level</li>
+      <p>Tingkat kedalaman node. Root berada di level 0. Semakin ke bawah level semakin besar</p>
+      <li>Height</li>
+      <p>Tinggi maksimum dari tree.</p>
+      <li>Subtree</li>
+      <p>Bagian tree yang juga merupakan tree tersendiri.</p>
+    </ol>
+    <h2>Binary Tree</h2>
+    <h3>Pengertian</h3>
+    <p>Binary Tree adalah tree dimana setiap parent maksimal memiliki: 2 child, 1 child atau tidak memiliki child sama sekali</p>
+    <p>Child dibagi menjadi: Left Child Right Child</p>
+    <img src="binarytree.png">
+    <h3>Struktur Class BinaryTree</h3>
+    <p>Setiap node pada Binary Tree memiliki: key → data node, leftChild → anak kiri, rightChild → anak kanan</p>
+    <div class="code-box">
+      <pre><code>
+class BinaryTree:
+    def __init__(self, root):
+        self.key = root
+        self.leftChild = None
+        self.rightChild = None
+      </code></pre>
+    </div>
+    <h3>Method Penting pada Binary Tree</h3>
+    <ol>
+      <li>insertLeft()</li>
+      <p>Menambahkan node di sebelah kiri.</p>
+    <div class="code-box">
+      <pre><code>
+def insertLeft(self, new_node):
+    if self.leftChild == None:
+        self.leftChild = BinaryTree(new_node)
+    else:
+        t = BinaryTree(new_node)
+        t.leftChild = self.leftChild
+        self.leftChild = t
+      </code></pre>
+    </div>
+      <li>insertRight()</li>
+      <p>Menambahkan node di sebelah kanan.</p>
+    <div class="code-box">
+      <pre><code>
+def insertRight(self, new_node):
+    if self.rightChild == None:
+        self.rightChild = BinaryTree(new_node)
+    else:
+        t = BinaryTree(new_node)
+        t.rightChild = self.rightChild
+        self.rightChild = t
+      </code></pre>
+    </div>
+    </ol>
+    <h3>code lengkap</h3>
+        <div class="code-box">
+      <pre><code>
+class BinaryTree:
+  def __init__(self, root):
+    self.key = root
+    self.leftChild = None
+    self.rightChild = None
+  def insertLeft(self, new_node):
+    if self.leftChild == None:           
+      self.leftChild = BinaryTree(new_node)         
+    else:
+      t = BinaryTree(new_node)
+      t.leftChild = self.leftChild
+      self.leftChild = t
+  def insertRight(self, new_node):
+    if self.rightChild == None:
+      self.rightChild = BinaryTree(new_node)            
+    else:
+      t = BinaryTree(new_node)
+      t.rightChild = self.rightChild
+      self.rightChild = t
+  def getRightChild(self):
+    return self.rightChild
+  def getLeftChild(self):
+    return self.leftChild
+  def setRootVal(self, obj):
+    self.key = obj
+  def getRootVal(self):
+    return self.key
+      </code></pre>
+    </div>
+  </div>
+</div>
+<div class="container">
+
+  <div class="box">
+
+    <h1>Parsing Binary Tree</h1>
+    <h2>Pengertian</h2>
+    <p>Parsing Binary Tree adalah penggunaan Binary Tree untuk: Membentuk struktur persamaan matematika, Mengevaluasi atau menghitung hasil persamaan</p>
+    <p>Contoh ekspresi</p>
+    <p>((7 + 3) * (5 - 2))</p>
+    <img src="parsing.png">
+    <p>Binary Tree membantu menentukan urutan operasi sesuai: tanda kurung dan operator precedence</p>
+    <p>Pada Parse Tree: Operator menjadi parent/root, Operand menjadi leaf node</p>
+    <h2>Pembuatan Parse Tree untuk Ekspressi Matematika</h2>
+    <p></p>
+    <h3>Token pada Parse Tree</h3>
+    <p>Persamaan dipecah menjadi token-token:</p>
+    <ul>
+      <li>( → mulai subtree baru</li>
+      <li>) → akhir subtree</li>
+      <li>operand → angka/data</li>
+      <li>operator → + - * /</li>
+    </ul>
+    <p></p>
+    <h3>Algoritma</h3>
+    <ol>
+      <li>Jika token = "("</li>
+      <p>buat left child baru, pindah ke left child</p>
+      <li>Jika token = operator</li>
+      <p>isi current node dengan operator, buat right child, pindah ke right child</p>
+      <li>Jika token = operand</li>
+      <p>isi node dengan angka, kembali ke parent</p>
+      <li>Jika token = ")"</li>
+      <p>kembali ke parent node</p>
+    </ol>
+    <h3>Contoh Tahapan pembuatan binary tree untuk Persamaan (3+(4*5))</h3>
+    <img src="proses.png">
+    <h3>code lengkap</h3>
+        <div class="code-box">
+      <pre><code>
+def buildParseTree(mathExp):
+  tokenList = mathExp.split()
+  parentStack = stack()
+  expTree = BinaryTree(' ' )
+  push(parentStack,expTree)
+  print(tokenList)
+  currentTree = expTree
+  for i in tokenList:
+    if i == '(' :
+      print('if 1', i)
+      currentTree.insertLeft(' ' )
+      push(parentStack,currentTree)
+      currentTree = currentTree.getLeftChild()
+    elif i not in [ '+' , '-' , '*' , '/' , ')' ]:
+      print('if 2', i)
+      currentTree.setRootVal(int(i))
+      parent = pop(parentStack)
+      currentTree = parent
+    elif i in [ '+' , '-' , '*' , '/' ]:
+      print('if 3', i)
+      currentTree.setRootVal(i)
+      currentTree.insertRight(' ' )
+      push(parentStack,currentTree)
+      currentTree = currentTree.getRightChild()
+    elif i == ')' :
+      currentTree = pop(parentStack)
+    else:
+      raise ValueError
+  return expTre
+      </code></pre>
+      <h4>Peran Stack</h4>
+      <p>Stack digunakan untuk: menyimpan parent node, kembali ke parent saat traversal selesai</p>
+      <h4>Fungsi buildParseTree()</h4>
+      <p>Fungsi ini digunakan untuk: membaca token satu per satu, membentuk parse tree otomatis</p>
+    </div>
+
+  <h2>Evaluasi Persamaan Matematika</h2>
+  <p>Misalkan terdapat persamaan ((2 + 5) ∗ 3)</p>
+  <img src="evaluasi.png">
+  <p>Dari gambar tersebut dapat disimpulkan bahwa, untuk menyelesaikan persamaan matematika ((2 + 5) ∗ 3), maka node '2' dan node '5' harus diselesaikan terlebih dahulu dengan operasi '+'</p>
+  <p>Evaluasi dilakukan secara rekursif. Base case untuk penyelesaian persamaan matematika dengan binary tree secara rekursif adalah pada saat berada di leaf node. leaf node ini tidak memiliki child lagi sehingga, rekursif berhenti pada saat berada di posisi leaf node, dan informasi yang berada di leaf node ini adalah informasi operand.</p>
+    <h3>code lengkap</h3>
+        <div class="code-box">
+      <pre><code>
+    import operator
+    def evaluate(parse_tree):
+      opers = { '+' :operator.add, '-' :operator.sub, '*' :operator.mul,'/' :op
+      left = parse_tree.getLeftChild()
+      right = parse_tree.getRightChild()
+      if left and right:
+        fn = opers[parse_tree.key]
+        return fn(evaluate(left),evaluate(right))
+      else:
+        return parse_tree.key
+      </code></pre>
+    </div>
+    <a href="index.html" class="btn">Kembali</a>
+
+  </div>
+
+</div>
+
+</body>
+</html>

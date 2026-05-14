@@ -1,0 +1,489 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Struktur Data</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<header>
+  <h1>Struktur Data</h1>
+</header>
+<body>
+
+<div class="container">
+
+  <div class="box">
+
+    <h1>Stack</h1>
+
+    <h2>Pengertian Stack</h2>
+    <p>stack adalah struktur data yang menggunakan konsep LIFO-Last In First Out, 
+    artinya data terakhir yang masuk dan data itu juga yang pertama keluar 
+    contoh nyata: pada tumpukan buku, yang diambil selalu dari atas</p>
+    <p>
+      <img src="konsepStack.png" width="300px">
+      <img src="konsepStack2.png"width= "200px">
+    </p>
+
+    <h2>Operasi dasar Stack</h2>
+    <p>
+      <ul>
+        <li>stack() → membuat stack kosong </li>
+        <li>push(data) → menambah data ke atas </li>
+        <li>op() → menghapus data paling atas</li>
+        <li>peek() → melihat data paling atas </li>
+        <li>isEmpty() → cek kosong/tidak</li>
+        <li>size() → jumlah data</li>
+      </ul>
+    </p>
+    <p>
+      <img src="operasiStack.png" width="200px">
+      <img src="urutStack.png" width="500px">
+    </p>
+
+    <h2>Code</h2>
+    <p>Berikut fungsi-fungsi yang dibutuhkan untuk mengimplementasikan stacks</p>
+    <div class="code-box">
+      <pre><code>
+        def stack():
+          s = []
+          return (s)
+        def push(s, data):
+          s.append(data)
+        def pop(s):
+          data=s.pop()
+          return(data)
+        def peek(s):
+          return(s[len(s)-1])
+        def isEmpty(s):
+          return (s==[])
+        def size(s):
+          return(len(s))
+      </code></pre>
+    </div>
+    <h2>Infix to Posfix</h2>
+    <p>
+    <h3>Konsep</h3>
+    <p>
+      <ul>
+        <li>Operand → langsung tulis</li>
+        <li> Operator → pakai stack
+        Gunakan prioritas operator</li>
+      </ul>
+    </p>
+    <h3>Prioritas</h3>
+    <p>
+    <ul>
+      <li> ^  → tertinggi</li>
+      <li> * / → sedang</li>
+      <li>+ - → rendah</li>
+    </ul>
+    <p>
+    <h3>Aturan/Algoritma</h3>
+    <p>
+    <ol type="1">
+      <li>Baca dari kiri ke kanan</li>
+      <li> Jika operand → masukkan ke output</li>
+      <li>Jika ( → push ke stack</li>
+      <li>Jika ) → pop sampai (</li>
+      <li> Jika operator: pop operator yang lebih tinggi / sama, lalu push operator baru</li>
+      <li> Setelah selesai → keluarkan semua isi stack</li>
+    </ol>
+    <p></p>
+    <h3>Contoh</h3>
+    <p></p>
+    <img src="infixnih.png">
+    <img src="konversi.png" width="90%">
+    <p></p>
+    <h3>kode</h3>
+    <div class="code-box">
+      <pre><code>
+        def prec(c):
+          if c == '^':
+            return 3
+          elif c == '/' or c == '*':
+            return 2
+          elif c == '+' or c == '-':
+              return 1
+          else:
+              return -1
+        def isRightAssociative(c):
+            return c == '^'
+        def infixToPostfix(s):
+            st = []
+            res = []
+            for c in s:
+                if ('a' <= c <= 'z') or ('A' <= c <= 'Z') or ('0' <= c <= '9'):
+                    res.append(c)
+                elif c == '(':
+                    st.append('(')
+                elif c == ')':
+                    while st and st[-1] != '(':
+                        res.append(st.pop())
+                    st.pop()
+                else:
+                    while st and st[-1] != '(' and \
+                        (prec(st[-1]) > prec(c) or (prec(st[-1]) == prec(c) \
+                                            and not isRightAssociative(c))):
+                        res.append(st.pop())
+                    st.append(c)
+            while st:
+                res.append(st.pop())
+            return ''.join(res)
+        </code></pre>
+      </div>
+    <h2>Infix to Prefix</h2>
+    <p>
+    <h3>Langkah</h3>
+    <p>
+      <ul>
+        <li>Baca ekspresi dari kanan ke kiri</li>
+        <li> Gunakan stack untuk operator</li>
+        <li>Hasil akhirnya langsung prefix</li>
+      </ul>
+    </p>
+    <h3>Aturan</h3>
+    <p>
+    <ul>
+      <li>Operand (A, B, angka) → langsung ke hasil</li>
+      <li> Operator → bandingkan prioritas dengan stack</li>
+      <li>Kurung → diproses khusus</li>
+    </ul>
+    <p>
+    <h3>Contoh</h3>
+
+    <p> A + B * C</p>
+    <p> </p>
+    <ul>Proses (kanan → kiri):
+      <li> C → output</li>
+      <li>* → stack</li>
+      <li>B → output</li>
+      <li>+ → cek prioritas (lebih rendah dari *) → pop *</li>
+      <li>A → output</li>
+    </ul>
+    <p>hasil :  + A * B C</p>
+    <h3>kode</h3>
+    <div class="code-box">
+      <pre><code>
+        def precedence(op):
+          if op in ('+', '-'):
+              return 1
+          elif op in ('*', '/'):
+              return 2
+          elif op == '^':
+              return 3
+          return 0
+        def infix_to_prefix(expression):
+            stack = []
+            result = []
+            for char in reversed(expression):
+                if char.isalnum():
+                    result.append(char)
+                elif char == ')':
+                    stack.append(char)
+                elif char == '(':
+                    while stack and stack[-1] != ')':
+                        result.append(stack.pop())
+                    stack.pop() 
+                else:  
+                    while (stack and precedence(stack[-1]) > precedence(char)):
+                        result.append(stack.pop())
+                    stack.append(char)
+            while stack:
+                result.append(stack.pop())
+            return ''.join(result[::-1])
+          </code></pre>
+        </div>
+    <h2>Posfix to Infix</h2>
+    <p>
+    <h3>Algoritma</h3>
+    <p>
+      <ul>
+        <li>Baca dari kiri</li>
+        <li> Jika operand → push</li>
+        <li>Jika operator:
+            ambil 2 operand
+            gabungkan → (A op B)
+            push kembali</li>
+      </ul>
+    </p>
+    <h3>Contoh</h3>
+
+    <p> AB+</p>
+    <p> </p>
+    <ul>Proses:
+      <li> A → push</li>
+      <li> B → push</li>
+      <li> + → (A+B)</li>
+    </ul>
+    <p>hasil : (A+B)</p>
+    <h3>kode</h3>
+    <div class="code-box">
+      <pre><code>
+       def postfix_to_infix(expression):
+        stack = []
+        for char in expression:
+            if char.isalnum():
+                stack.append(char)
+            else:
+                op2 = stack.pop()
+                op1 = stack.pop()
+                new_exp = "(" + op1 + char + op2 + ")"
+                stack.append(new_exp)
+        return stack[-1]
+          </code></pre>
+        </div>
+    <h2>Prefix to Infix</h2>
+    <p>
+    <h3>Algoritma</h3>
+    <p>
+      <ul>
+        <li> Baca dari kanan</li>
+        <li> Jika operand → push</li>
+        <li>Jika operator:
+            ambil 2 operand
+            gabung (A op B)
+            push kembali</li>
+      </ul>
+    </p>
+    <h3>Contoh</h3>
+
+    <p>+AB</p>
+    <p> </p>
+    <ul>Proses:
+      <li> B → push</li>
+      <li> A → push</li>
+      <li> + → (A+B)</li>
+    </ul>
+    <p>hasil : (A+B)</p>
+    <h3>kode</h3>
+    <div class="code-box">
+      <pre><code>
+       def prefix_to_infix(expression):
+        stack = []
+        for char in reversed(expression):
+            if char.isalnum():
+                stack.append(char)
+            else:
+                op1 = stack.pop()
+                op2 = stack.pop()
+                new_exp = "(" + op1 + char + op2 + ")"
+                stack.append(new_exp)
+        return stack[-1]
+          </code></pre>
+        </div>
+    <h2>Evaluasi Prefix</h2>
+    <p>
+    <h3>Algoritma</h3>
+    <p>
+      <ul>
+        <li> Baca dari kanan ke kiri</li>
+        <li> Jika angka → push</li>
+        <li>Jika operator:
+            ambil 2 angka
+            hitung
+            push hasil</li>
+        <li>hasil akhir: isi stack</li>
+      </ul>
+    </p>
+    <h3>Contoh</h3>
+
+    <p> *+872</p>
+    <p> </p>
+    <ul>Proses:
+      <li> 2 → push</li>
+      <li> 7 → push</li>
+      <li> 8 → push</li>
+      <li> + → 8+7=15</li>
+      <li> * → 15×2=30</li>
+    </ul>
+    <p>hasil : 30</p>
+    <h3>kode</h3>
+    <div class="code-box">
+      <pre><code>
+      def evaluate_prefix(expression):
+        stack = []
+        for char in reversed(expression):
+            if char.isdigit():
+                stack.append(int(char))
+            else:
+                op1 = stack.pop()
+                op2 = stack.pop()
+                if char == '+':
+                    stack.append(op1 + op2)
+                elif char == '-':
+                    stack.append(op1 - op2)
+                elif char == '*':
+                    stack.append(op1 * op2)
+                elif char == '/':
+                    stack.append(op1 / op2)
+        return stack[-1]
+          </code></pre>
+        </div>
+    <h2>Evaluasi Posfix</h2>
+    <p>
+    <h3>Algoritma</h3>
+    <p>
+      <ul>
+        <li> Baca kiri ke kanan</li>
+        <li> Jika angka → push</li>
+        <li>Jika operator:
+            ambil 2 angka
+            hitung
+            push hasil</li>
+        <li>hasil akhir: isi stack</li>
+      </ul>
+    </p>
+    <h3>Contoh</h3>
+
+    <p> 87+2*</p>
+    <p> </p>
+    <ul>Proses:
+      <li> 8 → push</li>
+      <li> 7 → push</li>
+      <li> + → 8+7=15</li>
+      <li> 2 → push</li>
+      <li>* → 15×2=30</li>
+    </ul>
+    <p>hasil : 30</p>
+    <h3>kode</h3>
+    <div class="code-box">
+      <pre><code>
+      def evaluate_postfix(expression):
+          stack = []
+          for char in expression:
+              if char.isdigit():
+                  stack.append(int(char))
+              else:
+                  op2 = stack.pop()
+                  op1 = stack.pop()
+                  if char == '+':
+                      stack.append(op1 + op2)
+                  elif char == '-':
+                      stack.append(op1 - op2)
+                  elif char == '*':
+                      stack.append(op1 * op2)
+                  elif char == '/':
+                      stack.append(op1 / op2)
+          return stack[-1]
+          </code></pre>
+        </div>
+</div>
+<div class="container">
+
+  <div class="box">
+
+    <h1>Queue</h1>
+    <h2>Pengertian Queue</h2>
+    <p>Queue (antrian) adalah struktur data di mana: Penambahan data (enqueue) dilakukan di belakang (rear). Penghapusan data (dequeue) dilakukan di depan (front)</p>
+    <p>FIFO (First In First Out)</p> 
+    <img src="konsepqueue.png">
+    <img src="konsepqueue2.png">
+    <h2>Operasi dasar Queue</h2>
+    <p>
+      <ul>
+        <li>queue (), inisialisasi struktur data queue kosong</li>
+        <li>enqueue (data), penambahan *data* baru pada queue</li>
+        <li>dequeue (), penghapusan data</li>
+        <li>peek() → melihat data paling atas </li>
+        <li>isEmpty(), pengecekan apakah queue dalam keadaan kosong</li>
+        <li>size (), informasi jumlah data yang terdapat pada queue</li>
+      </ul>
+    </p>
+    <div class="code-box">
+      <pre><code>
+def createQueue():
+  q=[]
+  return (q)
+def enqueue(q,data):
+  q.insert(0,data)
+  return(q)
+def dequeue(q):
+  data=q.pop()
+  return(data)
+def isEmpty(q):
+  return (q==[])
+def size(q):
+  return (len(q))
+</code></pre>
+</div>
+    <h2>Ilustrasi Sederhana</h2>
+    <h3>Masuk: </h3>
+    <p> enqueue → A, B, C</p>
+    <p> Queue: [C, B, A]</p>
+    <h3>Keluar: </h3>
+    <p>dequeue → A keluar dulu</p>
+    <h3>kode: Implementasi pada permainan ular naga</h3>
+    <div class="code-box">
+      <pre><code>
+def ularNaga(nama, hitungan):
+  gameQueue = createQueue()
+  for namaAnak in nama:
+    enqueue(gameQueue,namaAnak)
+  print('Peserta Permainan=',gameQueue)
+  while size(gameQueue) > 1:
+    for i in range(hitungan):
+      enqueue(gameQueue,dequeue(gameQueue))
+      print('hitungan ke-',i,'=',gameQueue)
+    dequeue(gameQueue)
+    print('Peserta Permainan=',gameQueue)
+  return dequeue(gameQueue)
+          </code></pre>
+        </div>
+    </div>
+  </div>
+<div class="container">
+
+  <div class="box">
+    <h1>Deque</h1>
+    <h2>Pengertian Deque</h2>
+    <p>Deque (Double Ended Queue) adalah struktur data:
+    Penambahan data bisa di front (depan) dan rear (belakang)
+    Penghapusan data juga bisa di front dan rear
+    </p>
+    <p>Deque = Queue yang bisa diakses dari dua ujung</p>
+    <h2>Operasi dasar Deque</h2>
+    <p>
+      <ul>
+        <li>deque() → membuat deque kosong</li>
+        <li>addFront(data) → tambah data di front</li>
+        <li>addRear(data) → tambah data di rear</li>
+        <li>removeFront() → hapus data di front </li>
+        <li>removeRear() → hapus data di rear</li>
+        <li> isEmpty() → cek kosong</li>
+        <li>size → jumlah dataqueue</li>
+      </ul>
+    </p>
+    <div class="code-box">
+      <pre><code>
+def createDeque():
+  d=[]
+  return (d)
+def addFront(d,data):
+  d.insert(0,data)
+  return(d)
+def addRear(d,data):
+  d.append(data)
+  return(d)
+def removeRear(d):
+  data=d.pop()
+  return(data)
+def removeFront(d):
+  data=d.pop(0)
+  return(data)
+def isEmpty(d):
+  return (d==[])
+def size(d):
+  return (len(d))
+</code></pre>
+</div>
+    <a href="index.html" class="btn">Kembali</a>
+
+  </div>
+
+</div>
+
+</body>
+</html>

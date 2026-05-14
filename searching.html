@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Searching</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<header>
+  <h1>Searching</h1>
+</header>
+<body>
+
+<div class="container">
+
+  <div class="box">
+
+    <h1>Sequential Searching</h1>
+
+    <h2>Pengertian Sequential Search</h2>
+    <p>Sequential Search atau Linear Search adalah metode pencarian data dengan cara memeriksa elemen satu per satu secara berurutan mulai dari awal hingga data ditemukan atau seluruh data selesai diperiksa. </p>
+    <h2>Algoritma Pencarian</h2>
+    <p>
+      <ol type="1">
+        <li>Mulai dari data pertama</li>
+        <li>Bandingkan data dengan key</li>
+        <li>Jika sama → data ditemukan</li>
+        <li>Jika tidak sama → lanjut ke data berikutnya</li>
+        <li>Berhenti saat data ditemukan atau data habis</li>
+      </ol>
+    </p>
+    <h2>Unordered List Sequential Search</h2>
+    <p></p>
+    <h3>Pengertian</h3>
+    <p>Pada unordered list sequential search, data berada pada keadaan acak, tidak terurut, sehingga pencarian harus dilakukan mulai dari indeks awal sampai indeks terakhir dari data, atau pencarian berhenti ketika data sudah ditemukan</p>
+    <h3>Code</h3>
+    <div class="code-box">
+      <pre><code>
+def seqSearch(listData, data):
+  ind = 0
+  found = False
+  while ind < len(listData) and not found:
+    if listData[ind] == data:
+      found = True
+    else:
+      ind = ind+1
+  return found
+      </code></pre>
+    </div>
+    <h2>Ordered List Sequential Search</h2>
+    <p></p>
+    <h3>Pengertian</h3>
+    <p>Pada ordered list sequential search, data sudah dalam keadaan terurut, hal ini tentunya dapat mengurangi waktu komputasi pencarian.</p>
+    <h3>Code</h3>
+    <div class="code-box">
+      <pre><code>
+def orderedSeqSearch(listData, data):
+  ind = 0
+  found = False
+  stop = False
+  position=[]
+  while ind < len(listData) and not found and not stop:
+    if listData[ind] == data:
+      found = True
+      position.append(ind)
+    else:
+      if listData[ind] > data:
+       stop = True
+      else:
+        ind = ind+1
+  if found:
+    return ind
+  else:
+    return ('Data tidak ada')
+      </code></pre>
+    </div>
+  </div>
+</div>
+<div class="container">
+
+  <div class="box">
+
+    <h1>Binary Searching</h1>
+    <h2>Pengertian Binary Search</h2>
+    <p>Binary Search adalah metode pencarian data dengan cara membagi data menjadi dua bagian secara terus-menerus hingga data ditemukan. Metode ini lebih cepat dibanding Sequential Search, tetapi hanya dapat digunakan pada data yang sudah terurut.</p>
+    <h2>Algoritma Binary Search</h2>
+    <ol style="1">
+      <li>Tentukan indeks awal (low) dan akhir (high)</li>
+      <li>Cari indeks tengah (mid)</li><p>mid = (indeks awal + indeks akhir)/2</p>
+      <li>Bandingkan data tengah dengan key:</li>
+      <p>Jika sama → data ditemukan</p>
+      <p>Jika key lebih kecil → cari di kiri</p>
+      <p>Jika key lebih besar → cari di kanan</p>
+      <li>Ulangi sampai data ditemukan atau data habis</li>
+    </ol>
+    <p></p>
+    <h2>Ilustrasi</h2>
+    <p>
+      <img src="binary.png" width="90%">
+    </p>
+  <h2>Code</h2>
+<div class="code-box">
+      <pre><code>
+def binarySearch(listData, data):
+  first = 0
+  last = len(listData) - 1
+  found = False
+  while first <= last and not found:
+    midpoint = (first + last) // 2
+    if listData[midpoint] == data:
+      found = True
+    else:
+      if data < listData[midpoint]:
+        last = midpoint - 1
+      else:
+        first = midpoint + 1
+  return found
+      </code></pre>
+    </div>
+  </div>
+</div>
+<div class="container">
+
+  <div class="box">
+
+    <h1>Hashing</h1>
+    <h2>Pengertian Hashing</h2>
+    <p>Hashing adalah teknik penyimpanan dan pencarian data dengan menggunakan fungsi hash untuk menentukan posisi data di dalam tabel hash (hash table).</p>
+    <h2>Konsep Dasar Hashing</h2>
+    <p>Dalam hashing terdapat:</p>
+    <ol style="1">
+      <li>Key → data yang akan disimpan</li>
+      <li>Hash Function → rumus untuk menentukan indeks</li>
+      <li>Hash Table → tempat penyimpanan data</li>
+    </ol>
+    <p></p>
+    <h2>Fungsi Hash</h2>
+    <ol>
+      <li>Metode mid-square</li>
+      <p>Metode ini dilakukan dengan: Mengkuadratkan key Mengambil beberapa digit tengah hasil kuadrat</p>
+      <p>Contoh: Key = 25</p>
+      <p>Langkah 1: Kuadratkan</p>
+      <p>25 x 25 =625</p>
+      <p>Langkah 2: Ambil digit tengah Dari 625 → digit tengah = 2</p>
+      <p>Maka hash = 2</p>
+      <li>Remainder Function</li>
+      <p>Metode ini menggunakan operasi modulus (%) untuk menentukan indeks.</p>
+    <img src="fungsihashing.png">
+    <h2>Collision pada Hashing</h2>
+    <p>Collision terjadi ketika dua data memiliki indeks hash yang sama.</p>
+    <h3>Cara Mengatasi</h3>
+    <ol>
+      <li>Chaining</li>
+      <p>Metode chaining menyimpan beberapa data dalam satu indeks menggunakan list.</p>
+      <p>Reminder Function
+    <div class="code-box">
+      <pre><code>
+class HashChaining:
+    def __init__(self, size):
+        self.size = size
+        self.table = [[] for _ in range(size)]
+
+    def hash(self, key):
+        return key % self.size
+
+    def insert(self, key):
+        idx = self.hash(key)
+        self.table[idx].append(key)
+
+    def display(self):
+        for i, data in enumerate(self.table):
+            print(i, ":", data)
+          </code></pre>
+          <p>Mid-Square Function</p>
+          <pre><code>
+  class MidSquareChaining:
+    def __init__(self, size):
+        self.size = size
+        self.table = [[] for _ in range(size)]
+
+    def midsquare(self, key):
+        square = str(key ** 2)
+        mid = len(square) // 2
+
+        if len(square) % 2 == 0:
+            value = int(square[mid-1:mid+1])
+        else:
+            value = int(square[mid])
+
+        return value % self.size
+
+    def insert(self, key):
+        idx = self.midsquare(key)
+        self.table[idx].append(key)
+
+    def display(self):
+        for i, data in enumerate(self.table):
+            print(i, ":", data)
+          </code></pre>
+        </div>
+      <li>Linear Probing </li>
+      <p>Jika indeks penuh, data digeser satu langkah.</p>
+      <p>Reminder Function
+    <div class="code-box">
+      <pre><code>
+class LinearProbing:
+    def __init__(self, size):
+        self.size = size
+        self.table = [None] * size
+
+    def hash(self, key):
+        return key % self.size
+
+    def insert(self, key):
+        idx = self.hash(key)
+
+        while self.table[idx] is not None:
+            idx = (idx + 1) % self.size
+
+        self.table[idx] = key
+
+    def display(self):
+        for i, data in enumerate(self.table):
+            print(i, ":", data)
+          </code></pre>
+          <p>Mid-Square Function</p>
+          <pre><code>
+  class MidSquareLinear:
+    def __init__(self, size):
+        self.size = size
+        self.table = [None] * size
+
+    def midsquare(self, key):
+        square = str(key ** 2)
+        mid = len(square) // 2
+
+        if len(square) % 2 == 0:
+            value = int(square[mid-1:mid+1])
+        else:
+            value = int(square[mid])
+
+        return value % self.size
+
+    def insert(self, key):
+        idx = self.midsquare(key)
+
+        while self.table[idx] is not None:
+            idx = (idx + 1) % self.size
+
+        self.table[idx] = key
+
+    def display(self):
+        for i, data in enumerate(self.table):
+            print(i, ":", data)
+          </code></pre>
+        </div>
+    <li>Quadratic Probing</li>
+<p>Jika collision, indeks digeser menggunakan kuadrat</p>
+  <p>Reminder Function
+    <div class="code-box">
+      <pre><code>
+class QuadraticProbing:
+    def __init__(self, size):
+        self.size = size
+        self.table = [None] * size
+
+    def hash(self, key):
+        return key % self.size
+
+    def insert(self, key):
+        idx = self.hash(key)
+        i = 1
+
+        while self.table[idx] is not None:
+            idx = (self.hash(key) + i*i) % self.size
+            i += 1
+
+        self.table[idx] = key
+
+    def display(self):
+        for i, data in enumerate(self.table):
+            print(i, ":", data)
+          </code></pre>
+          <p>Mid-Square Function</p>
+          <pre><code>
+  class MidSquareQuadratic:
+    def __init__(self, size):
+        self.size = size
+        self.table = [None] * size
+
+    def midsquare(self, key):
+        square = str(key ** 2)
+        mid = len(square) // 2
+
+        if len(square) % 2 == 0:
+            value = int(square[mid-1:mid+1])
+        else:
+            value = int(square[mid])
+
+        return value % self.size
+
+    def insert(self, key):
+        idx = self.midsquare(key)
+        i = 1
+
+        while self.table[idx] is not None:
+            idx = (self.midsquare(key) + i*i) % self.size
+            i += 1
+
+        self.table[idx] = key
+
+    def display(self):
+        for i, data in enumerate(self.table):
+            print(i, ":", data)
+          </code></pre>
+        </div>  
+    </ol>
+    <h2>Ilustrasi</h2>
+    <img src="hashingilus.png" width="90%">
+    <img src="carihasing.png">
+    <p></p>
+    <a href="index.html" class="btn">Kembali</a>
+  </div>
+</div>
+</body>
+</html>
